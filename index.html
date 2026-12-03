@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>High School Musical – Auroras del Sur</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Oswald:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6ecdc;--card:#fffaf0;--ink:#2b1618;--mut:#735d5a;--red:#b50f2c;--gold:#c8900a;--line:#dcc7a6;--dk:#12080c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#160c10;--card:#22131a;--ink:#f6e9e4;--mut:#bba5a0;--red:#e0405a;--gold:#e8b53a;--line:#43282f}}
+:root[data-theme="dark"]{--bg:#160c10;--card:#22131a;--ink:#f6e9e4;--mut:#bba5a0;--red:#e0405a;--gold:#e8b53a;--line:#43282f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.02rem/1.6 Lora,Georgia,serif}
+.stage{position:relative;height:clamp(330px,62vw,440px);background:radial-gradient(ellipse at 50% 100%,#4a1522,#12080c 70%);overflow:hidden;text-align:center;color:#fff}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,#6b3f1e 0 60px,#5a3217 60px 62px);z-index:3}
+.beam{position:absolute;top:0;width:34%;height:100%;background:linear-gradient(rgba(255,226,140,.38),transparent 85%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+.beam.a{left:-4%;transform:skewX(-8deg)}.beam.b{right:-4%;transform:skewX(8deg)}
+.valance{position:absolute;top:0;left:0;right:0;height:40px;background:#8f0a20;z-index:5;border-bottom:3px solid #e8b53a}
+.valance::after{content:"";position:absolute;left:0;right:0;top:100%;height:15px;background:radial-gradient(circle at 15px 0,#8f0a20 14px,transparent 15px) 0 0/30px 15px repeat-x;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}
+.ttl{position:absolute;inset:48px 0 16px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 1rem}
+.ttl small{font:500 .85rem Oswald,sans-serif;letter-spacing:.4em;text-transform:uppercase;color:#e8b53a}
+.ttl .h{font:600 clamp(1.2rem,5vw,2rem) Oswald,sans-serif;letter-spacing:.35em;margin-top:.5rem}
+.ttl h1{margin:0;font:400 clamp(3rem,15vw,6.2rem)/1 "Abril Fatface",Georgia,serif;text-shadow:3px 3px 0 #b50f2c,6px 6px 0 rgba(0,0,0,.4)}
+.ttl p{margin:.7rem 0 0;font-style:italic;color:#f3d9d3}
+.cur{position:absolute;top:0;bottom:16px;width:51%;z-index:4;transition:transform 1.8s cubic-bezier(.65,0,.3,1);background:repeating-linear-gradient(90deg,#5a0615 0,#b8132f 13px,#d9203f 21px,#a40e28 33px,#5a0615 44px);box-shadow:inset 0 -40px 50px rgba(0,0,0,.35)}
+.cur.l{left:0}.cur.r{right:0}
+.open .cur.l{transform:translateX(-88%)}.open .cur.r{transform:translateX(88%)}
+#op{position:absolute;z-index:6;left:50%;top:55%;transform:translate(-50%,-50%);font:500 1rem Oswald,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#2b1618;background:#e8b53a;border:3px double #7a5200;padding:.8rem 1.5rem;cursor:pointer;transition:opacity .4s}
+.open #op{opacity:0;pointer-events:none}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--dk);display:flex;justify-content:center;overflow-x:auto;border-bottom:3px solid var(--gold)}
+nav button{flex:0 0 auto;font:500 .9rem Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d9c3bd;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-3px;padding:.9rem 1rem;cursor:pointer}
+nav button.on{color:#e8b53a;border-bottom-color:#e8b53a}
+main{max-width:820px;margin:0 auto;padding:1.5rem 1.1rem 3rem}
+section{display:none}section.on{display:block;animation:f .4s}
+@keyframes f{from{opacity:0}}
+h2{font:400 clamp(1.7rem,6vw,2.3rem)/1.1 "Abril Fatface",Georgia,serif;color:var(--red);margin:2rem 0 .3rem}
+h2::after{content:"";display:block;width:70px;height:3px;background:var(--gold);margin-top:.5rem}
+.sub{color:var(--mut);font-style:italic;margin:.4rem 0 1rem}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+.pc{display:flex;gap:.8rem;align-items:center;background:var(--card);padding:.8rem;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-6px}
+.pc .ic{flex:0 0 54px;height:54px;border-radius:50%;background:#fbe9c4;border:2px solid var(--gold);display:grid;place-items:center}
+.pc svg{width:34px;height:34px}
+.pc b{display:block;font:400 1.15rem/1.15 "Abril Fatface",serif;color:var(--red)}.pc span{display:block;font-weight:600}.pc i{font-size:.85rem;color:var(--mut)}
+.row{display:flex;align-items:baseline;gap:.5rem;padding:.35rem 0}
+.row .r{font:500 .85rem Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--red);max-width:55%}
+.row .d{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:12px}
+.row .a{font-weight:600;text-align:right}.row em{font-weight:400;color:var(--mut);font-size:.88rem}
+.act{display:flex;gap:1rem;align-items:center;background:var(--dk);color:#fff;padding:1rem 1.2rem;margin:.8rem 0;cursor:pointer;border-left:6px solid var(--gold)}
+.act .n{font:400 3rem/1 "Abril Fatface",serif;color:#e8b53a}.act b{display:block;font:500 1.1rem Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase}.act span{color:#e2c9c3;font-size:.92rem}
+.act svg{margin-left:auto;width:64px;height:64px;flex:none}
+.q{font-size:1.15rem;font-style:italic;border-left:3px solid var(--gold);padding-left:1rem;margin:1.2rem 0}
+.banner{display:block;width:100%;height:auto;margin:.5rem 0 0}
+.res{background:var(--card);border:1px solid var(--line);padding:.2rem 1rem;margin-top:.5rem}
+.plot{background:var(--card);border:1px solid var(--line);padding:.2rem 1.2rem 1rem;margin:1rem 0}
+.plot h3,.grp h3{font:500 .85rem Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:1rem 0 .2rem}
+.tl{position:relative;margin:1rem 0 0 .6rem;padding-left:1.6rem;border-left:2px dashed var(--gold)}
+.tl details{position:relative;margin:0 0 .5rem;background:var(--card);border:1px solid var(--line);padding:.1rem 1rem}
+.tl details::before{content:"";position:absolute;left:-2.15rem;top:.9rem;width:.9rem;height:.9rem;background:var(--red);border:3px solid var(--bg);border-radius:50%}
+summary{cursor:pointer;font:500 .95rem Oswald,sans-serif;letter-spacing:.06em;padding:.7rem 0;list-style:none;text-transform:uppercase}
+summary::-webkit-details-marker{display:none}details[open]>summary{color:var(--red)}
+details p{margin:.1rem 0 .9rem}
+.trk{counter-reset:t;margin-top:1rem}
+.trk details{counter-increment:t;background:var(--card);border:1px solid var(--line);margin:.5rem 0;padding:.1rem 1rem}
+.trk summary{text-transform:none;font:400 1.15rem "Abril Fatface",serif;letter-spacing:0;display:flex;gap:.8rem;align-items:center}
+.trk summary::before{content:counter(t,decimal-leading-zero);font:500 .9rem Oswald,sans-serif;color:var(--gold);letter-spacing:.1em}
+.es{color:var(--red);font-style:italic}
+.grp{margin:1rem 0}.grp p{margin:.2rem 0 0;line-height:1.9}.grp p span{white-space:nowrap}.grp p span+span::before{content:"✦";color:var(--gold);margin:0 .55rem;font-size:.7rem}
+input{width:100%;font:1rem Lora,serif;padding:.8rem 1rem;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+footer{background:var(--dk);color:#c9b3ad;text-align:center;padding:1.4rem 1rem 2rem;font-style:italic;border-top:3px solid var(--gold)}
+@media (prefers-reduced-motion:reduce){.cur{transition:none}}
+</style>
+</head>
+<body>
+<header class="stage" id="stg">
+<div class="valance"></div><div class="beam a"></div><div class="beam b"></div>
+<div class="ttl"><small>Auroras del Sur presenta</small><div class="h">HIGH SCHOOL</div><h1>Musical</h1><p>Programa digital de la obra</p></div>
+<div class="cur l"></div><div class="cur r"></div>
+<button id="op">Abrir el telón</button>
+</header>
+<nav id="tabs"></nav>
+<main id="m"></main>
+<footer>Gracias por acompañarnos. Que siga la función.</footer>
+<script>
+const tabs=[["inicio","Inicio"],["elenco","Elenco"],["a1","Acto 1"],["a2","Acto 2"],["extras","Extras y técnica"],["equipo","Equipo"]];
+const prot=[["Troy Bolton","Felipe Tashiro","4to año"],["Gabriella Montez","Virginia Parada","2do año"],["Sharpay Evans","Sol Trapaglia","2do año"],["Chad Danforth","Juan Ignacio Parada","2do año"],["Kelsi Nielsen","Paula Elwart","5to año"],["Zeke Baylor","Santiago Martínez","5to año"],["Marta Cox","Amaia Fernández","5to año"],["Ms. Darbus","Emma Böhle","3er año"],["Coach Bolton","Gino Scarzo","1er año"]];
+const equipo=[["Coreografías","Melina Martínez (5to año)"],["Prof. de Música","Rocío Rodríguez"],["Prof. de Teatro","Carolina Rosales"],["Prof. de Danzas","Marianela Roda"],["Dirección General, Adaptación y Coordinación Técnica","Silvia Moreno"],["Supervisión y Coaching de Oratoria/Dicción Bilingüe","Mgtr. Silvina Parada"],["Marketing y Difusión","Melanie Poo"],["Diseño y Desarrollo de la Página Web","Mateo Vallejos"]];
+const escenas=[["Escena 1 (Karaoke)","Estamos en una cabaña en la nieve. Fin de año. Troy y Gabriella no se conocen. Pero eso está por cambiar. Miren, miren…"],["Escena 2 (El Salón de Ms. Darbus)","Acá entra en escena la señorita Darbus, la profe de teatro. Ama el drama. Literalmente. Y odia los celulares. Anuncia las audiciones, pero no todo saldrá como ella espera…"],["Escena 3 (El pasillo)","Troy y Gabriella se reencuentran. Tienen un secreto. Pero Sharpay, la diva del teatro, siempre aparece en el peor momento."],["Escena 4 (Básquet)","Troy está distraído. No puede dejar de pensar en el musical. Y su papá, el entrenador, no está nada contento."],["Escena 5 y 6 (Ciencias y Castigo)","Gabriella demuestra que es una genia, y Sharpay ya está tramando algo. En el castigo, la señorita Darbus les hará hacer un ejercicio muy extraño."],["Escena 7 (Las Audiciones)","Llegó el día de las audiciones. Sharpay está segura de ganar. Pero Troy, Gabriella y Kelsi se animan a cantar..."],["Cierre del Acto 1","La noticia se esparce por toda la escuela. Todos hablan de Troy y Gabriella. Y Sharpay... bueno, ¡Sharpay no va a rendirse! ¿Qué pasará después? Vamos a verlo."]];
+const s1=[["Start of Something New","El comienzo de algo nuevo.","La canción que cantan Troy y Gabriella en el karaoke sobre animarse a tomar riesgos."],["Get’cha Head in the Game","Pon la cabeza en el juego.","Troy está en la cancha de básquet, pero su mente está dividida entre el deporte y las ganas de cantar."],["What I’ve Been Looking For (versión rápida)","Lo que he estado buscando.","Sharpay la canta con mucha actitud y técnica, buscando ser el centro de atención."],["What I’ve Been Looking For (versión acústica)","Lo que he estado buscando.","Troy, Gabriella y Kelsi la cantan lento y con el corazón. Es el momento en que se dan cuenta de que la música los conecta realmente."],["Cellular Fusion","Fusión de celulares.","La canción de los rumores. Todos se llaman por teléfono para contar la noticia de que Troy y Gabriella audicionaron."],["Stick to the Status Quo","Quédate en tu lugar.","En la cafetería, todos confiesan sus secretos (a uno le gusta hornear, a otra bailar hip-hop). La escuela se divide entre los que quieren mantener las apariencias y los que quieren ser ellos mismos."]];
+const s2=[["What Time Is It","¿Qué hora es? ¡Es verano!","La alegría de terminar las clases y empezar las vacaciones."],["Work This Out","Resolver esto.","Los chicos cantan y bailan en el club mientras limpian y trabajan en equipo."],["Maniac (Flashdance)","Maníaco.","La energía pura de los 80s. Es el baile que presenta Marti Barrios en la audición, demostrando un talento increíble."],["What a Feeling (Flashdance)","Qué sentimiento.","El gran momento de Marta (Amaia), bailando con toda su alma frente al jurado y logrando su lugar en el taller."],["Gloria (Flashdance)","Gloria.","La canción de la celebración. Marta y sus amigos lo dan todo en el escenario festejando que la aceptaron en la compañía de danza."],["We’re All in This Together / High School Musical","Estamos todos juntos en esto.","El gran final, donde todo el elenco despide a los egresados cantando y celebrando los logros del año."]];
+const grupos=[["Presentadores y Locutores (Live IG)",["Victoria Giri (2° año)","Lautaro Coronel (3° año)","Luz Pardo (3° año)"]],["Sketch de Bienvenida",["Lara Maguna (3° B)","Emiliano Cuitiño (3° A)","Eugenia Leguizamón (3° A)"]],["Extras y actores de reparto · 1er año",["Juan Ignacio Martínez","Sofía Hernádez","Santiago Otero","Santiago Larrañaga","Martina Arana"]],["Extras y actores de reparto · 2do año",["Ludmila Ortiz","Juan Agustín Rodríguez","Dylan Guan"]],["Extras y actores de reparto · 3er año",["Benjamín López Ramos (Jason)","Francisco Villegas","Kiara Barrios"]],["Extras y actores de reparto · Padres",["Juan Pablo Vera (2°)","Justino Antonacci (4°)","Martina Guerrera (2°)"]],["Egresados de 5to año",["Kande Venegas","Alexis Arana","Priscila Fagali"]],["Porristas / Bailarinas · 1er año",["Milagros Bielli","Victoria Filippi","Ivana Gimenez","Naomi Guan","Melina Morales","Victoria Moyano","Malena Moyano","Julieta Sepúlveda"]],["Porristas / Bailarinas · 2do año",["Zoe Áviles","Amira Galdeano","Vicky Giri","Martina Guerrera","Camila Maestra","Brunela Aranda"]],["Porristas / Bailarinas · 3er año",["Martina Barrios","Luz Pardo"]],["Porristas / Bailarinas · 5to año",["Priscila Fagali","Marti Barrios (Maniac)"]],["Sonido",["Leonel Briones (4°)","Manuel Filippi (4°)"]],["Escenografía y Utilería",["Pedro Cerroni (3°)","Nehemías Durán (3°)","Camila González (2°)"]]];
+const I={
+ball:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#e8741c"/><path d="M4 20h32M20 4v32M8 8c9 7 9 17 0 24M32 8c-9 7-9 17 0 24" stroke="#3a1a08" stroke-width="1.6" fill="none"/></svg>',
+star:'<svg viewBox="0 0 40 40"><path d="M20 3l5 11 12 1-9 8 3 12-11-7-11 7 3-12-9-8 12-1z" fill="#e8b53a" stroke="#7a5200" stroke-width="1.5"/></svg>',
+note:'<svg viewBox="0 0 40 40"><path d="M15 29V9l17-4v20" fill="none" stroke="#b50f2c" stroke-width="3"/><ellipse cx="11" cy="30" rx="6" ry="4.5" fill="#b50f2c"/><ellipse cx="28" cy="26" rx="6" ry="4.5" fill="#b50f2c"/></svg>',
+mask:'<svg viewBox="0 0 40 40"><path d="M6 8h28v12c0 9-6 14-14 14S6 29 6 20z" fill="#f7e2a3" stroke="#7a5200" stroke-width="1.8"/><circle cx="14" cy="17" r="2.5" fill="#2b1618"/><circle cx="26" cy="17" r="2.5" fill="#2b1618"/><path d="M12 25q8 8 16 0" fill="none" stroke="#2b1618" stroke-width="2"/></svg>',
+cake:'<svg viewBox="0 0 40 40"><path d="M8 20h24l-3 15H11z" fill="#d98a4a" stroke="#6b3a14" stroke-width="1.6"/><path d="M7 20c0-9 8-13 13-13s13 4 13 13z" fill="#f4b6c6" stroke="#8f2a4a" stroke-width="1.6"/><circle cx="20" cy="6" r="2.8" fill="#b50f2c"/></svg>'};
+const ico=["ball","note","star","ball","note","cake","star","mask","ball"];
+const art={1:'<svg class="banner" viewBox="0 0 600 120"><rect width="600" height="120" fill="#7a3b16"/><g fill="none" stroke="#f6e9e4" stroke-width="3"><rect x="20" y="12" width="560" height="96"/><path d="M300 12v96"/><circle cx="300" cy="60" r="24"/><path d="M20 36h60v48H20M580 36h-60v48h60"/></g><circle cx="300" cy="60" r="12" fill="#e8741c" stroke="#2b1618" stroke-width="2"/></svg>',2:'<svg class="banner" viewBox="0 0 600 120"><rect width="600" height="120" fill="#f4b04a"/><rect y="84" width="600" height="36" fill="#c8561c"/><g stroke="#fff3c4" stroke-width="4"><path d="M300 10v16M258 24l10 12M342 24l-10 12M232 52h18M368 52h-18"/></g><circle cx="300" cy="84" r="34" fill="#fff3c4"/><path d="M60 70l40-14 40 14-40 14zM80 78v12c10 6 30 6 40 0V78" fill="#2b1618"/></svg>'};
+const row=(r,a,y)=>`<div class="row"><span class="r">${r}</span><span class="d"></span><span class="a">${a}${y?` <em>${y}</em>`:""}</span></div>`;
+const songs=l=>`<div class="trk">`+l.map(s=>`<details><summary>${s[0]}</summary><p class="es">${s[1]}</p><p>${s[2]}</p></details>`).join("")+`</div>`;
+const V={
+inicio:`<p class="q">¿Se puede ser deportista y cantante a la vez?</p>
+<div class="act" onclick="go('a1')"><div class="n">I</div><div><b>Acto 1</b><span>Escenas en inglés, con presentadoras en castellano</span></div>${I.ball}</div>
+<div class="act" onclick="go('a2')"><div class="n">II</div><div><b>Acto 2</b><span>Escenas en castellano. Sueños, verano y nuestro primer egreso</span></div>${I.star}</div>
+<h2>Buscar en el programa</h2><input id="q" placeholder="Escribí un nombre (Troy, Parada, Giri…)"><div id="res"></div>`,
+elenco:`<h2>Elenco protagónico</h2><div class="cast">${prot.map((p,i)=>`<div class="pc"><div class="ic">${I[ico[i]]}</div><div><b>${p[0]}</b><span>${p[1]}</span><i>${p[2]}</i></div></div>`).join("")}</div>`,
+a1:`<h2>Acto 1</h2><p class="sub">Escenas en inglés. Una adaptación de la primera película, con presentadoras que guían la historia en castellano.</p>${art[1]}
+<div class="plot"><h3>Resumen de la historia</h3><p>Todo comienza en una fiesta de Año Nuevo, donde Troy (la estrella del básquet) y Gabriella (una chica genio y tímida) cantan juntos en un karaoke y descubren una conexión especial. Al volver a clases, deciden audicionar para el musical de la escuela. Sin embargo, se enfrentan a la presión de sus amigos (que quieren que se queden “en su lugar”) y a la rivalidad de Sharpay, la diva del teatro. La pregunta es: ¿Se puede ser deportista y cantante a la vez?</p></div>
+<h2>Guion de las presentadoras</h2><div class="tl">${escenas.map(e=>`<details><summary>${e[0]}</summary><p class="q">“${e[1]}”</p></details>`).join("")}</div>
+<h2>¿De qué hablan las canciones?</h2>${songs(s1)}`,
+a2:`<h2>Acto 2</h2><p class="sub">Escenas en castellano. Toma elementos de las películas 2 y 3, pero nos enfocamos en las historias de los amigos de Troy y Gabriella, en sus sueños y en nuestro primer egreso.</p>${art[2]}
+<div class="plot"><h3>Resumen de la historia</h3><p>Llegaron las vacaciones de verano. Chad, Taylor, Zeke, Marta y Kelsi consiguen trabajo en un exclusivo club. Allí, la estricta Sra. Fulton les asigna tareas. Mientras tanto, cada uno enfrenta la presión de sus padres sobre su futuro: ¿Qué estudiar? ¿Qué camino seguir?</p><p>El gran momento llega cuando <b>Marta (Amaia) se presenta a una audición de danza</b>. Allí, <b>Marti Barrios</b> deslumbra con una coreografía de <i>Maniac</i>. Marta queda seleccionada y, para celebrarlo, <b>regresa junto a sus amigos a bailar <i>Gloria</i></b>, demostrando que con esfuerzo y pasión los sueños se cumplen. Por otro lado, Zeke demuestra que la repostería es su pasión, y Kelsi encuentra la inspiración para terminar su música. El acto cierra con un emotivo homenaje a nuestra primera promoción de egresados.</p></div>
+<h2>¿De qué hablan las canciones?</h2>${songs(s2)}`,
+extras:`<h2>Extras, porristas y equipo técnico</h2><p class="sub">Acompañando al elenco protagónico en cada escena.</p>${grupos.map(g=>`<div class="grp"><h3>${g[0]}</h3><p>${g[1].map(n=>`<span>${n}</span>`).join("")}</p></div>`).join("")}`,
+equipo:`<h2>Equipo docente y de producción</h2>${equipo.map(e=>row(e[0],e[1])).join("")}`};
+const nav=document.getElementById("tabs"),m=document.getElementById("m");
+tabs.forEach(([k,t])=>{nav.insertAdjacentHTML("beforeend",`<button data-k="${k}">${t.trim()}</button>`);m.insertAdjacentHTML("beforeend",`<section id="s-${k}">${V[k]}</section>`)});
+function go(k){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id=="s-"+k));nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.k==k));window.scrollTo({top:document.getElementById("stg").offsetHeight>0&&k!="inicio"?document.getElementById("stg").offsetHeight:0,behavior:"smooth"});try{history.replaceState(null,"","#"+k)}catch(e){}}
+nav.onclick=e=>{if(e.target.dataset.k)go(e.target.dataset.k)};
+const op=()=>document.getElementById("stg").classList.add("open");
+document.getElementById("op").onclick=op;document.querySelector(".cur.l").onclick=op;document.querySelector(".cur.r").onclick=op;
+const all=[...prot.map(p=>[p[1],p[0]+" · "+p[2]]),...equipo.map(e=>[e[1],e[0]]),...grupos.flatMap(g=>g[1].map(n=>[n,g[0]]))];
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+document.getElementById("q").oninput=e=>{const v=norm(e.target.value.trim());const r=all.filter(a=>norm(a[0]+" "+a[1]).includes(v));document.getElementById("res").innerHTML=v.length<2?"":`<div class="res">${r.map(a=>row(a[1],a[0])).join("")||"<p class='es'>No encontramos a nadie con ese nombre.</p>"}</div>`};
+go(tabs.some(t=>t[0]==location.hash.slice(1))?location.hash.slice(1):"inicio");
+</script>
+</body>
+</html>
